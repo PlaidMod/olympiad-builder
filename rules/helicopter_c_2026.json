@@ -1,0 +1,54 @@
+{
+  "eventId": "helicopter_c_2026",
+  "name": "Helicopter",
+  "division": "C",
+  "season": 2026,
+  "version": 2,
+  "lastUpdatedUtc": "2026-03-01T00:00:00Z",
+  "sourceOfTruth": {
+    "rulesUrl": "https://www.soinc.org/rules-2026",
+    "clarificationsUrl": "https://www.soinc.org/events/rules-clarifications",
+    "externalSources": []
+  },
+  "constraints": {
+    "deviceEnvelopeCm": {},
+    "energySource": {
+      "allowedTypes": ["rubber"],
+      "notes": "Rubber-powered free flight."
+    },
+    "track": {
+      "lengthM": { "min": 0, "max": 0 },
+      "laneWidthM": 0,
+      "centerLineToleranceM": 0
+    }
+  },
+  "timing": {
+    "setupTimeMinutes": 10,
+    "runWindowMinutes": 0,
+    "maxRunTimeSeconds": 0
+  },
+  "randomizedParameters": {
+  },
+  "scoring": {
+    "formula": "score = MAX(Flight1_Time, Flight2_Time) * multipliers",
+    "variables": {
+    },
+    "weights": {},
+    "penalties": [
+       { "id": "construction_violation", "label": "Tier 2: Construction or Competition requirement not met", "amount": 0, "tierImpact": "bump_to_tier_2", "ruleRef": "6.d" },
+       { "id": "two_bladed_bonus", "label": "Two-bladed rotors bonus (1.1x)", "amount": 1.1, "tierImpact": "none", "ruleRef": "6.c.iv" },
+       { "id": "log_complete_bonus", "label": "Complete Flight Log bonus (1.2x)", "amount": 1.2, "tierImpact": "none", "ruleRef": "6.c.i" },
+       { "id": "log_partial_bonus", "label": "Partial Flight Log bonus (1.1x)", "amount": 1.1, "tierImpact": "none", "ruleRef": "6.c.ii" },
+       { "id": "dq", "label": "Disqualified", "amount": 0, "tierImpact": "dq", "ruleRef": "General" }
+    ],
+    "tiering": [],
+    "tieBreakers": [
+       { "id": "longest_non_scored_flight", "direction": "highest" }
+    ]
+  },
+  "ota": {
+    "minAppVersion": "1.0.0",
+    "maxCachedVersions": 3,
+    "updatePolicy": "check_on_event_select"
+  }
+}

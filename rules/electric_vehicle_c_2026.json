@@ -1,0 +1,68 @@
+{
+  "eventId": "electric_vehicle_c_2026",
+  "name": "Electric Vehicle",
+  "division": "C",
+  "season": 2026,
+  "version": 2,
+  "lastUpdatedUtc": "2026-03-01T00:00:00Z",
+  "sourceOfTruth": {
+    "rulesUrl": "https://www.soinc.org/rules-2026",
+    "clarificationsUrl": "https://www.soinc.org/events/rules-clarifications",
+    "externalSources": []
+  },
+  "constraints": {
+    "deviceEnvelopeCm": { "length": 70.0, "width": 35.0 },
+    "energySource": {
+      "allowedTypes": ["battery_1.5v_AA"],
+      "notes": "Max 8 AA batteries. No lithium or lead acid."
+    },
+    "track": {
+      "lengthM": { "min": 7.00, "max": 10.00 },
+      "laneWidthM": 2.0,
+      "centerLineToleranceM": 0
+    }
+  },
+  "timing": {
+    "setupTimeMinutes": 8,
+    "runWindowMinutes": 0,
+    "maxRunTimeSeconds": 0
+  },
+  "randomizedParameters": {
+    "targetDistanceM": {
+      "min": 7.00,
+      "max": 10.00,
+      "step": 0.25,
+      "displayPrecision": 2
+    },
+    "targetTimeSec": {
+      "min": 10.0,
+      "max": 20.0,
+      "step": 0.5,
+      "displayPrecision": 1
+    }
+  },
+  "scoring": {
+    "formula": "score = MIN(Run1_Score, Run2_Score) + Final_Penalties",
+    "variables": {
+    },
+    "weights": {},
+    "penalties": [
+       { "id": "comp_violation", "label": "Competition Violation", "amount": 150, "tierImpact": "none", "ruleRef": "5.g.i" },
+       { "id": "const_violation", "label": "Construction Violation", "amount": 300, "tierImpact": "none", "ruleRef": "5.g.ii" },
+       { "id": "failed_run", "label": "Failed Run (Base 2500 dist, 0.00 time)", "amount": 0, "tierImpact": "none", "ruleRef": "5.c.i" },
+       { "id": "no_impound", "label": "Vehicle Not Impounded", "amount": 5000, "tierImpact": "none", "ruleRef": "5.h" }
+    ],
+    "tiering": [],
+    "tieBreakers": [
+       { "id": "better_scored_run_distance", "direction": "lowest" },
+       { "id": "better_scored_run_time", "direction": "lowest" },
+       { "id": "better_non_scored_run_distance", "direction": "lowest" },
+       { "id": "better_non_scored_run_time", "direction": "lowest" }
+    ]
+  },
+  "ota": {
+    "minAppVersion": "1.0.0",
+    "maxCachedVersions": 3,
+    "updatePolicy": "check_on_event_select"
+  }
+}

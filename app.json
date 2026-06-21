@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "SciOly Build Lab",
+    "slug": "olympiad-builder",
+    "version": "1.0.0",
+    "description": "Verified Science Olympiad build practice, evidence, coaching, orders, and officer insights.",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#121212"
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "SciOly Build Lab",
+      "shortName": "Build Lab",
+      "lang": "en",
+      "themeColor": "#070b14",
+      "backgroundColor": "#070b14",
+      "display": "standalone"
+    }
+  }
+}

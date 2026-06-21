@@ -1,0 +1,67 @@
+{
+  "eventId": "bungee_drop_c_2026",
+  "name": "Bungee Drop",
+  "division": "C",
+  "season": 2026,
+  "version": 2,
+  "lastUpdatedUtc": "2026-03-01T00:00:00Z",
+  "sourceOfTruth": {
+    "rulesUrl": "https://www.soinc.org/rules-2026",
+    "clarificationsUrl": "https://www.soinc.org/events/rules-clarifications",
+    "externalSources": []
+  },
+  "constraints": {
+    "deviceEnvelopeCm": {},
+    "energySource": {
+      "allowedTypes": ["elastic"],
+      "notes": "Elastic cord only."
+    },
+    "track": {
+      "lengthM": { "min": 0, "max": 0 },
+      "laneWidthM": 0,
+      "centerLineToleranceM": 0
+    }
+  },
+  "timing": {
+    "setupTimeMinutes": 3,
+    "runWindowMinutes": 7,
+    "maxRunTimeSeconds": 0
+  },
+  "randomizedParameters": {
+    "dropHeight1M": {
+      "min": 2.0,
+      "max": 10.0,
+      "step": 0.1,
+      "displayPrecision": 1
+    },
+    "dropHeight2M": {
+      "min": 2.0,
+      "max": 10.0,
+      "step": 0.1,
+      "displayPrecision": 1
+    }
+  },
+  "scoring": {
+    "formula": "score = HS1 + HS2 + BD",
+    "variables": {
+    },
+    "weights": {},
+    "penalties": [
+       { "id": "construction_violation", "label": "Tier 2: Construction requirement not met", "amount": 0, "tierImpact": "bump_to_tier_2", "ruleRef": "6.e.ii" },
+       { "id": "tier_3_violation", "label": "Tier 3: Tools/notes not impounded", "amount": 0, "tierImpact": "tier_3", "ruleRef": "6.e.iii" },
+       { "id": "cord_damage", "label": "Cord Damaged during drop", "amount": 0.5, "tierImpact": "none", "ruleRef": "5.d" }
+    ],
+    "tiering": [],
+    "tieBreakers": [
+       { "id": "bonus_drop_success", "direction": "highest" },
+       { "id": "heavy_mass_completed", "direction": "highest" },
+       { "id": "lowest_drop_score", "direction": "lowest" },
+       { "id": "lowest_non_scored_drop", "direction": "lowest" }
+    ]
+  },
+  "ota": {
+    "minAppVersion": "1.0.0",
+    "maxCachedVersions": 3,
+    "updatePolicy": "check_on_event_select"
+  }
+}

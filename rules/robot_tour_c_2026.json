@@ -1,0 +1,67 @@
+{
+  "eventId": "robot_tour_c_2026",
+  "name": "Robot Tour",
+  "division": "C",
+  "season": 2026,
+  "version": 2,
+  "lastUpdatedUtc": "2026-03-01T00:00:00Z",
+  "sourceOfTruth": {
+    "rulesUrl": "https://www.soinc.org/rules-2026",
+    "clarificationsUrl": "https://www.soinc.org/events/rules-clarifications",
+    "externalSources": []
+  },
+  "constraints": {
+    "deviceEnvelopeCm": { "length": 30.0, "width": 30.0 },
+    "energySource": {
+      "allowedTypes": ["battery_AA", "battery_AAA"],
+      "notes": "Max 8 AA or AAA batteries. No lithium or lead acid."
+    },
+    "track": {
+      "lengthM": { "min": 2.0, "max": 2.0 },
+      "widthM": 2.5,
+      "laneWidthM": 0,
+      "centerLineToleranceM": 0
+    }
+  },
+  "timing": {
+    "setupTimeMinutes": 10,
+    "runWindowMinutes": 8,
+    "maxRunTimeSeconds": 0
+  },
+  "randomizedParameters": {
+    "targetTimeSec": {
+      "min": 50.0,
+      "max": 80.0,
+      "step": 1.0,
+      "displayPrecision": 0
+    }
+  },
+  "scoring": {
+    "formula": "score = MIN(Run1_Score, Run2_Score) + Final_Penalties",
+    "variables": {
+    },
+    "weights": {},
+    "penalties": [
+       { "id": "contact_penalty", "label": "Contact Penalty", "amount": 70, "tierImpact": "none", "ruleRef": "5.h.i" },
+       { "id": "stalling_penalty", "label": "Stalling Action", "amount": 20, "tierImpact": "none", "ruleRef": "5.h.iii" },
+       { "id": "no_obstacle", "label": "No 2x4 Obstacles", "amount": 50, "tierImpact": "none", "ruleRef": "5.h.ii" },
+       { "id": "comp_violation", "label": "Competition Violation", "amount": 150, "tierImpact": "none", "ruleRef": "5.h.iv" },
+       { "id": "const_violation", "label": "Construction Violation", "amount": 300, "tierImpact": "none", "ruleRef": "5.h.v" },
+       { "id": "setup_test", "label": "Tested in Setup Time", "amount": 200, "tierImpact": "none", "ruleRef": "5.j.i" },
+       { "id": "no_impound", "label": "Robot Not Impounded", "amount": 1500, "tierImpact": "none", "ruleRef": "5.j.ii" },
+       { "id": "failed_run", "label": "Failed Run", "amount": 1000, "tierImpact": "none", "ruleRef": "5.b.ii" }
+    ],
+    "tiering": [],
+    "tieBreakers": [
+       { "id": "lower_time_score", "direction": "lowest" },
+       { "id": "lower_robot_distance", "direction": "lowest" },
+       { "id": "higher_gates", "direction": "highest" },
+       { "id": "lower_track_time", "direction": "lowest" }
+    ]
+  },
+  "ota": {
+    "minAppVersion": "1.0.0",
+    "maxCachedVersions": 3,
+    "updatePolicy": "check_on_event_select"
+  }
+}

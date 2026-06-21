@@ -1,0 +1,61 @@
+{
+  "eventId": "hovercraft_c_2026",
+  "name": "Hovercraft",
+  "division": "C",
+  "season": 2026,
+  "version": 1,
+  "lastUpdatedUtc": "2026-03-01T00:00:00Z",
+  "sourceOfTruth": {
+    "rulesUrl": "https://www.soinc.org/rules-2026",
+    "clarificationsUrl": "https://www.soinc.org/events/rules-clarifications",
+    "externalSources": []
+  },
+  "constraints": {
+    "deviceEnvelopeCm": { "length": 40.0, "width": 40.0, "height": 40.0 },
+    "energySource": {
+      "allowedTypes": ["battery_12v"],
+      "notes": "Up to 2 motors, max 12.0V, no lithium or lead batteries."
+    },
+    "track": {
+      "lengthM": { "min": 2.4, "max": 2.4 },
+      "targetDistanceCm": 185.0
+    }
+  },
+  "timing": {
+    "setupTimeMinutes": 8,
+    "runWindowMinutes": 0,
+    "maxRunTimeSeconds": 26.0
+  },
+  "randomizedParameters": {
+    "targetTimeSec": {
+      "min": 6.0,
+      "max": 26.0,
+      "step": 0.5,
+      "displayPrecision": 1
+    }
+  },
+  "scoring": {
+    "formula": "score = DS + TS + BS",
+    "variables": {
+    },
+    "weights": {},
+    "penalties": [
+       { "id": "failed_impound", "label": "Failed Impound (0.7x multiplier run)", "amount": 0.7, "tierImpact": "none", "ruleRef": "2.a" },
+       { "id": "construction_violation", "label": "Construction Violation (0.8x multiplier run)", "amount": 0.8, "tierImpact": "none", "ruleRef": "6.h" },
+       { "id": "competition_violation", "label": "Competition Violation (0.9x multiplier run)", "amount": 0.9, "tierImpact": "none", "ruleRef": "6.i" },
+       { "id": "dq", "label": "Disqualified", "amount": 0, "tierImpact": "dq", "ruleRef": "General" }
+    ],
+    "tiering": [],
+    "tieBreakers": [
+       { "id": "best_ts", "direction": "highest" },
+       { "id": "fewest_violations", "direction": "lowest" },
+       { "id": "best_bs", "direction": "highest" },
+       { "id": "second_best_run", "direction": "highest" }
+    ]
+  },
+  "ota": {
+    "minAppVersion": "1.0.0",
+    "maxCachedVersions": 3,
+    "updatePolicy": "check_on_event_select"
+  }
+}
