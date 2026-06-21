@@ -2,6 +2,8 @@
 
 Cross-platform app for Science Olympiad build-event prep: member accounts, Mock Meet scoring, evidence-backed build logs, order requests, officer dashboards, Gemini coaching, and Sheets-ready exports.
 
+SciOly Build Lab helps the team track real build progress even when members cannot attend every in-person checkpoint or meeting. Members use it to practice, submit evidence-backed results, request parts, and learn from their testing history, while build officers use the same record to spot trends, coordinate support, and make more confident roster decisions. It replaces scattered updates and guesswork with a shared, accountable view of who is building, testing, and improving.
+
 ## Where the app lives
 
 All app code is in this folder.
