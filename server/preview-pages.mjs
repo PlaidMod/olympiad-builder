@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 
 const port = Number(process.env.PORT || 4173);
-const basePath = (process.env.EXPO_PUBLIC_BASE_URL || '/olympiad-builder').replace(/\/$/, '');
+const packageBasePath = process.env.npm_package_name ? `/${process.env.npm_package_name}` : '';
+const basePath = (process.env.EXPO_PUBLIC_BASE_URL || packageBasePath).replace(/\/$/, '');
 const outputDirectory = resolve(process.cwd(), 'dist');
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',

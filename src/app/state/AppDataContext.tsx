@@ -177,13 +177,13 @@ export const EVENT_OPTIONS: EventOption[] = [
 
 const DEMO_MEMBERS: MemberProfile[] = [
   {
-    id: 'admin-karti',
-    firstName: 'Kartigan',
+    id: 'admin-program',
+    firstName: 'Program',
     lastName: 'Admin',
-    username: 'karti.admin',
+    username: 'program.admin',
     password: 'admin123',
-    name: 'Kartigan Admin',
-    contactEmail: 'projectr432@gmail.com',
+    name: 'Program Admin',
+    contactEmail: 'admin@example.org',
     role: 'admin',
     events: ['boomilever', 'bungee_drop', 'electric_vehicle', 'helicopter', 'hovercraft', 'robot_tour'],
     joinedAtUtc: '2026-03-01T13:00:00.000Z',

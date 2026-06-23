@@ -28,7 +28,7 @@ All app code is in this folder.
 ## Run on this PC
 
 ```bash
-cd "C:\Users\karti\Documents\SciOly ts\olympiad-builder"
+cd olympiad-builder
 npm install
 npm run dev
 ```
@@ -66,7 +66,7 @@ npm run build:web
 npm run preview:web
 ```
 
-Open `http://localhost:4173/olympiad-builder/` to test the same subpath used by GitHub Pages.
+Open the preview URL printed by the command. Its base path is derived from the package name by default, or from `EXPO_PUBLIC_BASE_URL` when that variable is set.
 
 ## Publish with GitHub Pages
 
